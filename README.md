@@ -2,7 +2,7 @@
 
 A full-stack AI customer support chat app. Users sign up / log in, chat with an AI support assistant, and their conversations are saved to MongoDB and listed in a sidebar.
 
-**Live demo:** _add your deployed URL here_
+**Live demo:** https://ai-support-agent-7ce8.onrender.com  (free tier — the first load after idle can take ~50 s)
 
 | Layer    | Tech |
 |----------|------|
@@ -44,6 +44,7 @@ A full-stack AI customer support chat app. Users sign up / log in, chat with an 
 │   ├── src/services/ai.js  OpenRouter client
 │   ├── Dockerfile
 │   └── .env.example
+├── .env.example            root env template (server + docker compose)
 ├── docker-compose.yml      client (nginx :3000) + server (+ optional local Mongo)
 ├── Dockerfile              single-container image for deployment
 └── render.yaml             Render blueprint
@@ -60,7 +61,7 @@ A full-stack AI customer support chat app. Users sign up / log in, chat with an 
 ### 1. Configure environment
 
 ```bash
-cp server/.env.example .env
+cp .env.example .env
 ```
 
 Edit `.env` and set at least `MONGO_URI` (plus optional `DB_NAME`), `JWT_SECRET` (`openssl rand -hex 32`) and `OPENROUTER_API_KEY`.
