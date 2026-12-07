@@ -1,0 +1,26 @@
+# Render Blueprint: one web service that builds the root Dockerfile
+# (React client served by the Express server on a single URL).
+services:
+  - type: web
+    name: ai-support-agent
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "5000"
+      - key: MONGO_URI
+        sync: false
+      - key: DB_NAME
+        value: chatbot_demo
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: OPENROUTER_MODEL
+        value: nvidia/nemotron-3.5-lightning:free
+      - key: OPENROUTER_FALLBACK_MODELS
+        value: google/gemma-4-31b-it:free,google/gemma-4-26b-a4b-it:free
